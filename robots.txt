@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kortex10x.com/sitemap.xml
