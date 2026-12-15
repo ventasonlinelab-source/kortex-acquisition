@@ -162,21 +162,6 @@
           "name": "NocoDB Token account"
         }
       }
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ { ok: true, lead_id: $json.lead_id, route_abc: $json.route_abc, current_status: $json.current_status } }}",
-        "options": {}
-      },
-      "id": "scc01-response-v1",
-      "name": "Respuesta SCC-01",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [
-        1120,
-        300
-      ]
     }
   ],
   "connections": {
