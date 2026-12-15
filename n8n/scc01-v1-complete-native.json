@@ -5,7 +5,7 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "scc01/leads",
-        "responseMode": "onReceived",
+        "responseMode": "responseNode",
         "options": {}
       },
       "id": "scc01-webhook-v1",
@@ -41,22 +41,70 @@
         "dataToSend": "defineBelow",
         "fieldsUi": {
           "fieldValues": [
-            {"fieldName": "lead_id", "fieldValue": "={{$json.lead_id}}"},
-            {"fieldName": "name", "fieldValue": "={{$json.name || ''}}"},
-            {"fieldName": "phone", "fieldValue": "={{$json.phone || $json.phone_whatsapp || ''}}"},
-            {"fieldName": "email", "fieldValue": "={{$json.email || ''}}"},
-            {"fieldName": "capital_available", "fieldValue": "={{$json.capital_available || 0}}"},
-            {"fieldName": "investment_window", "fieldValue": "={{$json.investment_window || ''}}"},
-            {"fieldName": "delegation_preference", "fieldValue": "={{$json.delegation_preference || ''}}"},
-            {"fieldName": "route_abc", "fieldValue": "={{$json.route_abc}}"},
-            {"fieldName": "current_status", "fieldValue": "={{$json.current_status}}"},
-            {"fieldName": "utm_source", "fieldValue": "={{$json.utm_source || ''}}"},
-            {"fieldName": "utm_medium", "fieldValue": "={{$json.utm_medium || ''}}"},
-            {"fieldName": "utm_campaign", "fieldValue": "={{$json.utm_campaign || ''}}"},
-            {"fieldName": "qualification_version", "fieldValue": "={{$json.qualification_version}}"},
-            {"fieldName": "whatsapp_confirmed", "fieldValue": "={{$json.whatsapp_confirmed || false}}"},
-            {"fieldName": "received_at", "fieldValue": "={{$json.received_at}}"},
-            {"fieldName": "source_channel", "fieldValue": "={{$json.source_channel || 'landing_scc01'}}"}
+            {
+              "fieldName": "lead_id",
+              "fieldValue": "={{$json.lead_id}}"
+            },
+            {
+              "fieldName": "name",
+              "fieldValue": "={{$json.name || ''}}"
+            },
+            {
+              "fieldName": "phone",
+              "fieldValue": "={{$json.phone || $json.phone_whatsapp || ''}}"
+            },
+            {
+              "fieldName": "email",
+              "fieldValue": "={{$json.email || ''}}"
+            },
+            {
+              "fieldName": "capital_available",
+              "fieldValue": "={{$json.capital_available || 0}}"
+            },
+            {
+              "fieldName": "investment_window",
+              "fieldValue": "={{$json.investment_window || ''}}"
+            },
+            {
+              "fieldName": "delegation_preference",
+              "fieldValue": "={{$json.delegation_preference || ''}}"
+            },
+            {
+              "fieldName": "route_abc",
+              "fieldValue": "={{$json.route_abc}}"
+            },
+            {
+              "fieldName": "current_status",
+              "fieldValue": "={{$json.current_status}}"
+            },
+            {
+              "fieldName": "utm_source",
+              "fieldValue": "={{$json.utm_source || ''}}"
+            },
+            {
+              "fieldName": "utm_medium",
+              "fieldValue": "={{$json.utm_medium || ''}}"
+            },
+            {
+              "fieldName": "utm_campaign",
+              "fieldValue": "={{$json.utm_campaign || ''}}"
+            },
+            {
+              "fieldName": "qualification_version",
+              "fieldValue": "={{$json.qualification_version}}"
+            },
+            {
+              "fieldName": "whatsapp_confirmed",
+              "fieldValue": "={{$json.whatsapp_confirmed || false}}"
+            },
+            {
+              "fieldName": "received_at",
+              "fieldValue": "={{$json.received_at}}"
+            },
+            {
+              "fieldName": "source_channel",
+              "fieldValue": "={{$json.source_channel || 'landing_scc01'}}"
+            }
           ]
         }
       },
