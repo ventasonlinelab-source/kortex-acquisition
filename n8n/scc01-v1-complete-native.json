@@ -4,7 +4,7 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "scc01/leads",
+        "path": "scc01/leads-native-v1",
         "responseMode": "responseNode",
         "options": {}
       },
