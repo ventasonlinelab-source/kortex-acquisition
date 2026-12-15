@@ -1,0 +1,202 @@
+{
+  "name": "SCC-01 · WF-02 · Entrada, clasificación ABC y registro NoCodeDB v1",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "SCC-01 · Prueba de registro",
+        "formDescription": "Formulario de prueba para validar clasificación y guardado en NocoDB.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nombre",
+              "fieldName": "name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Teléfono",
+              "fieldName": "phone",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldName": "email",
+              "fieldType": "email",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Capital disponible",
+              "fieldName": "capital_available",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Ventana de inversión",
+              "fieldName": "investment_window",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Preferencia de delegación",
+              "fieldName": "delegation_preference",
+              "fieldType": "text",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "path": "scc01-form-test"
+        }
+      },
+      "id": "scc01-webhook-v1",
+      "name": "Formulario de prueba SCC-01",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $json.body ?? $json;\nconst capital = Number(input.capital_available ?? input.capital ?? 0);\nconst window = String(input.investment_window ?? input.horizon ?? '').toLowerCase();\nconst delegation = String(input.delegation_preference ?? input.delegation ?? '').toLowerCase();\nconst hasCapital = capital >= 100000;\nconst nearWindow = /30|60|90|inmediato|ahora/.test(window);\nconst delegates = /deleg|gesti|operativa/.test(delegation);\nlet route_abc = 'C';\nif (hasCapital && nearWindow && delegates) route_abc = 'A';\nelse if (hasCapital) route_abc = 'B';\nconst lead_id = input.lead_id || ('SCC-' + Date.now() + '-' + Math.random().toString(36).slice(2,8).toUpperCase());\nreturn [{ json: { ...input, lead_id, route_abc, current_status: route_abc === 'A' ? 'qualified_A' : route_abc === 'B' ? 'qualified_B' : 'discarded_C', received_at: new Date().toISOString(), qualification_version: 'v1.0' } }];"
+      },
+      "id": "scc01-classifier-v1",
+      "name": "Clasificación A/B/C",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "create",
+        "workspaceId": "wn6h9yxv",
+        "projectId": "pn1l94scmlrg53h",
+        "table": "leads",
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldName": "lead_id",
+              "fieldValue": "={{$json.lead_id}}"
+            },
+            {
+              "fieldName": "name",
+              "fieldValue": "={{$json.name || ''}}"
+            },
+            {
+              "fieldName": "phone",
+              "fieldValue": "={{$json.phone || $json.phone_whatsapp || ''}}"
+            },
+            {
+              "fieldName": "email",
+              "fieldValue": "={{$json.email || ''}}"
+            },
+            {
+              "fieldName": "capital_available",
+              "fieldValue": "={{$json.capital_available || 0}}"
+            },
+            {
+              "fieldName": "investment_window",
+              "fieldValue": "={{$json.investment_window || ''}}"
+            },
+            {
+              "fieldName": "delegation_preference",
+              "fieldValue": "={{$json.delegation_preference || ''}}"
+            },
+            {
+              "fieldName": "route_abc",
+              "fieldValue": "={{$json.route_abc}}"
+            },
+            {
+              "fieldName": "current_status",
+              "fieldValue": "={{$json.current_status}}"
+            },
+            {
+              "fieldName": "utm_source",
+              "fieldValue": "={{$json.utm_source || ''}}"
+            },
+            {
+              "fieldName": "utm_medium",
+              "fieldValue": "={{$json.utm_medium || ''}}"
+            },
+            {
+              "fieldName": "utm_campaign",
+              "fieldValue": "={{$json.utm_campaign || ''}}"
+            },
+            {
+              "fieldName": "qualification_version",
+              "fieldValue": "={{$json.qualification_version}}"
+            },
+            {
+              "fieldName": "whatsapp_confirmed",
+              "fieldValue": "={{$json.whatsapp_confirmed || false}}"
+            },
+            {
+              "fieldName": "received_at",
+              "fieldValue": "={{$json.received_at}}"
+            },
+            {
+              "fieldName": "source_channel",
+              "fieldValue": "={{$json.source_channel || 'landing_scc01'}}"
+            }
+          ]
+        }
+      },
+      "id": "scc01-nocodb-native-v1",
+      "name": "Registrar lead en NoCodeDB",
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 1,
+      "position": [
+        820,
+        300
+      ],
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "IEU5HUvuD6JY7wig",
+          "name": "NocoDB Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, lead_id: $json.lead_id, route_abc: $json.route_abc, current_status: $json.current_status } }}",
+        "options": {}
+      },
+      "id": "scc01-response-v1",
+      "name": "Respuesta SCC-01",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Formulario de prueba SCC-01": {
+      "main": [
+        [
+          {
+            "node": "Clasificación A/B/C",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "scc01-v1-complete-import",
+  "meta": {},
+  "tags": []
+}
